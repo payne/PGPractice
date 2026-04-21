@@ -1,0 +1,1066 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>PGPractice.org — Storyboard</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:ital,wght@0,300;0,400;0,500;0,700;1,400&family=Fraunces:ital,opsz,wght@0,9..144,300;0,9..144,600;0,9..144,900;1,9..144,400&family=Caveat:wght@400;700&display=swap" rel="stylesheet">
+<style>
+  :root {
+    --bg: #f4efe6;
+    --bg-deep: #e8e0d0;
+    --ink: #1a1614;
+    --ink-soft: #3d3631;
+    --muted: #7a6f64;
+    --rule: #c9beae;
+    --paper: #faf6ec;
+    --phosphor: #2a7a3a;
+    --phosphor-bright: #3fa052;
+    --alert: #b83d1f;
+    --stamp: #a02a1a;
+    --gold: #b89040;
+    --shadow: rgba(26, 22, 20, 0.12);
+  }
+
+  * { box-sizing: border-box; margin: 0; padding: 0; }
+
+  html { scroll-behavior: smooth; }
+
+  body {
+    background: var(--bg);
+    color: var(--ink);
+    font-family: 'JetBrains Mono', monospace;
+    font-size: 14px;
+    line-height: 1.55;
+    min-height: 100vh;
+    background-image:
+      radial-gradient(circle at 20% 10%, rgba(184, 144, 64, 0.06) 0%, transparent 40%),
+      radial-gradient(circle at 80% 60%, rgba(42, 122, 58, 0.05) 0%, transparent 45%),
+      repeating-linear-gradient(
+        0deg,
+        transparent 0px,
+        transparent 2px,
+        rgba(26, 22, 20, 0.012) 2px,
+        rgba(26, 22, 20, 0.012) 3px
+      );
+  }
+
+  /* ============ HEADER ============ */
+  .masthead {
+    border-bottom: 3px double var(--ink);
+    padding: 28px 40px 20px;
+    display: grid;
+    grid-template-columns: auto 1fr auto;
+    gap: 32px;
+    align-items: end;
+    background: var(--paper);
+    position: relative;
+  }
+
+  .masthead::before {
+    content: '';
+    position: absolute;
+    top: 0; left: 0; right: 0;
+    height: 3px;
+    background: var(--ink);
+  }
+
+  .classification {
+    font-size: 10px;
+    letter-spacing: 0.18em;
+    text-transform: uppercase;
+    color: var(--muted);
+    border: 1px solid var(--muted);
+    padding: 4px 8px;
+    display: inline-block;
+    margin-bottom: 10px;
+  }
+
+  .logo-block h1 {
+    font-family: 'Fraunces', serif;
+    font-weight: 900;
+    font-size: 48px;
+    line-height: 0.9;
+    letter-spacing: -0.02em;
+    font-style: italic;
+  }
+
+  .logo-block h1 .tld {
+    font-style: normal;
+    font-weight: 300;
+    color: var(--phosphor);
+  }
+
+  .logo-block .tagline {
+    font-size: 11px;
+    letter-spacing: 0.24em;
+    text-transform: uppercase;
+    color: var(--ink-soft);
+    margin-top: 8px;
+  }
+
+  .masthead-center {
+    text-align: center;
+    border-left: 1px solid var(--rule);
+    border-right: 1px solid var(--rule);
+    padding: 0 24px;
+  }
+
+  .masthead-center .doc-title {
+    font-family: 'Fraunces', serif;
+    font-size: 22px;
+    font-style: italic;
+    font-weight: 600;
+    margin-bottom: 6px;
+  }
+
+  .masthead-center .doc-sub {
+    font-size: 10px;
+    letter-spacing: 0.2em;
+    text-transform: uppercase;
+    color: var(--muted);
+  }
+
+  .masthead-meta {
+    text-align: right;
+    font-size: 10px;
+    line-height: 1.8;
+    color: var(--ink-soft);
+  }
+
+  .masthead-meta .row { display: flex; justify-content: space-between; gap: 18px; }
+  .masthead-meta .label { color: var(--muted); text-transform: uppercase; letter-spacing: 0.12em; }
+
+  /* ============ INTRO ============ */
+  .intro {
+    padding: 40px 40px 20px;
+    max-width: 1400px;
+    margin: 0 auto;
+    display: grid;
+    grid-template-columns: 3fr 2fr;
+    gap: 48px;
+    align-items: start;
+  }
+
+  .intro-text h2 {
+    font-family: 'Fraunces', serif;
+    font-size: 34px;
+    font-weight: 600;
+    line-height: 1.15;
+    letter-spacing: -0.015em;
+    margin-bottom: 16px;
+  }
+
+  .intro-text h2 em {
+    color: var(--phosphor);
+    font-style: italic;
+  }
+
+  .intro-text p {
+    font-size: 13px;
+    line-height: 1.7;
+    color: var(--ink-soft);
+    max-width: 52ch;
+  }
+
+  .intro-text p + p { margin-top: 12px; }
+
+  .legend {
+    background: var(--paper);
+    border: 1px solid var(--ink);
+    padding: 20px;
+    position: relative;
+    box-shadow: 6px 6px 0 var(--ink);
+  }
+
+  .legend-title {
+    font-size: 10px;
+    letter-spacing: 0.22em;
+    text-transform: uppercase;
+    color: var(--muted);
+    margin-bottom: 14px;
+    padding-bottom: 8px;
+    border-bottom: 1px dashed var(--rule);
+  }
+
+  .legend-grid {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 10px 20px;
+    font-size: 11px;
+  }
+
+  .legend-item { display: flex; align-items: center; gap: 8px; }
+
+  .legend-chip {
+    width: 18px; height: 18px;
+    border: 1px solid var(--ink);
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-size: 10px;
+    font-weight: 700;
+  }
+
+  .chip-key { background: #ffe8a8; }
+  .chip-lock { background: #d4e8d0; }
+  .chip-sign { background: #e8d4d0; }
+  .chip-up { background: #d0dae8; }
+
+  /* ============ STORYBOARD GRID ============ */
+  .storyboard {
+    padding: 20px 40px 80px;
+    max-width: 1400px;
+    margin: 0 auto;
+  }
+
+  .panels {
+    display: grid;
+    grid-template-columns: repeat(2, 1fr);
+    gap: 40px 32px;
+  }
+
+  .panel {
+    background: var(--paper);
+    border: 1px solid var(--ink);
+    position: relative;
+    box-shadow: 4px 4px 0 var(--ink);
+    display: flex;
+    flex-direction: column;
+    transition: transform 0.2s ease, box-shadow 0.2s ease;
+  }
+
+  .panel:hover {
+    transform: translate(-2px, -2px);
+    box-shadow: 6px 6px 0 var(--ink);
+  }
+
+  .panel-header {
+    display: flex;
+    align-items: stretch;
+    border-bottom: 1px solid var(--ink);
+    background: var(--bg-deep);
+  }
+
+  .panel-number {
+    font-family: 'Fraunces', serif;
+    font-weight: 900;
+    font-size: 42px;
+    line-height: 1;
+    padding: 14px 20px 10px;
+    background: var(--ink);
+    color: var(--paper);
+    font-style: italic;
+    min-width: 80px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+  }
+
+  .panel-title-block {
+    padding: 12px 16px;
+    flex: 1;
+    border-right: 1px solid var(--ink);
+  }
+
+  .panel-title-block .step {
+    font-size: 9px;
+    letter-spacing: 0.22em;
+    text-transform: uppercase;
+    color: var(--muted);
+    margin-bottom: 2px;
+  }
+
+  .panel-title-block h3 {
+    font-family: 'Fraunces', serif;
+    font-size: 18px;
+    font-weight: 600;
+    line-height: 1.15;
+    font-style: italic;
+  }
+
+  .panel-points {
+    padding: 12px 14px;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    min-width: 80px;
+    background: var(--phosphor);
+    color: var(--paper);
+  }
+
+  .panel-points .pts {
+    font-family: 'Fraunces', serif;
+    font-weight: 900;
+    font-size: 26px;
+    line-height: 1;
+  }
+
+  .panel-points .pts-label {
+    font-size: 8px;
+    letter-spacing: 0.2em;
+    text-transform: uppercase;
+    margin-top: 2px;
+  }
+
+  /* ============ MOCK SCREEN ============ */
+  .mock-screen {
+    padding: 20px;
+    border-bottom: 1px dashed var(--rule);
+    background:
+      linear-gradient(180deg, var(--paper) 0%, #f5f0e4 100%);
+    position: relative;
+    min-height: 220px;
+  }
+
+  .mock-screen::before {
+    content: attr(data-url);
+    position: absolute;
+    top: 6px;
+    right: 10px;
+    font-size: 9px;
+    color: var(--muted);
+    letter-spacing: 0.1em;
+  }
+
+  .window {
+    background: var(--ink);
+    border-radius: 6px 6px 0 0;
+    padding: 6px 10px;
+    display: flex;
+    gap: 5px;
+    align-items: center;
+  }
+
+  .window-dot {
+    width: 9px; height: 9px;
+    border-radius: 50%;
+    background: #4a4238;
+  }
+
+  .window-dot:nth-child(1) { background: #d55; }
+  .window-dot:nth-child(2) { background: #db5; }
+  .window-dot:nth-child(3) { background: #5a5; }
+
+  .window-title {
+    color: #b8b0a0;
+    font-size: 10px;
+    margin-left: 12px;
+    letter-spacing: 0.08em;
+  }
+
+  .window-body {
+    background: #1a1614;
+    color: #c4d4b8;
+    padding: 14px 16px;
+    font-size: 11px;
+    line-height: 1.6;
+    border-radius: 0 0 6px 6px;
+    min-height: 150px;
+    position: relative;
+    overflow: hidden;
+  }
+
+  .window-body::after {
+    content: '';
+    position: absolute;
+    inset: 0;
+    background: repeating-linear-gradient(
+      0deg,
+      transparent 0px,
+      transparent 2px,
+      rgba(0,0,0,0.15) 2px,
+      rgba(0,0,0,0.15) 3px
+    );
+    pointer-events: none;
+  }
+
+  .prompt { color: var(--phosphor-bright); }
+  .prompt::before { content: '$ '; color: #888; }
+
+  .comment { color: #8a8070; font-style: italic; }
+
+  .output { color: #e8d8a8; }
+
+  .key-ascii {
+    color: #8ab090;
+    font-size: 9px;
+    line-height: 1.3;
+    letter-spacing: 0;
+    white-space: pre;
+  }
+
+  .dropzone {
+    border: 2px dashed #5a6a5a;
+    padding: 16px;
+    text-align: center;
+    color: #8ab090;
+    margin: 8px 0;
+    font-size: 10px;
+    letter-spacing: 0.1em;
+  }
+
+  .btn-mock {
+    display: inline-block;
+    background: var(--phosphor);
+    color: var(--paper);
+    padding: 4px 10px;
+    font-size: 10px;
+    letter-spacing: 0.1em;
+    text-transform: uppercase;
+    margin-top: 4px;
+  }
+
+  .btn-mock.alt {
+    background: transparent;
+    color: var(--phosphor-bright);
+    border: 1px solid var(--phosphor-bright);
+  }
+
+  /* ============ NOTES ============ */
+  .notes {
+    padding: 18px 20px;
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 16px 20px;
+  }
+
+  .note-block h4 {
+    font-size: 9px;
+    letter-spacing: 0.22em;
+    text-transform: uppercase;
+    color: var(--muted);
+    margin-bottom: 8px;
+    padding-bottom: 4px;
+    border-bottom: 1px solid var(--rule);
+  }
+
+  .note-block ul {
+    list-style: none;
+    font-size: 11px;
+    line-height: 1.6;
+  }
+
+  .note-block li {
+    padding-left: 14px;
+    position: relative;
+    color: var(--ink-soft);
+    margin-bottom: 4px;
+  }
+
+  .note-block li::before {
+    content: '▸';
+    position: absolute;
+    left: 0;
+    color: var(--phosphor);
+  }
+
+  .note-block.full { grid-column: 1 / -1; }
+
+  .criteria-list li::before { content: '✓'; color: var(--phosphor); }
+  .failure-list li::before { content: '✗'; color: var(--alert); }
+
+  /* ============ ANNOTATIONS ============ */
+  .annotation {
+    position: absolute;
+    font-family: 'Caveat', cursive;
+    font-size: 18px;
+    color: var(--alert);
+    transform: rotate(-4deg);
+    pointer-events: none;
+    z-index: 10;
+    line-height: 1.1;
+  }
+
+  .annotation::before {
+    content: '';
+    position: absolute;
+    width: 28px;
+    height: 28px;
+    border: 2px solid var(--alert);
+    border-radius: 50%;
+    left: -36px;
+    top: -4px;
+  }
+
+  .stamp {
+    position: absolute;
+    top: 14px;
+    right: -8px;
+    font-family: 'Fraunces', serif;
+    font-weight: 900;
+    font-size: 11px;
+    letter-spacing: 0.2em;
+    color: var(--stamp);
+    border: 2px solid var(--stamp);
+    padding: 4px 10px;
+    transform: rotate(6deg);
+    background: var(--paper);
+    z-index: 5;
+    opacity: 0.85;
+  }
+
+  /* ============ FLOW DIAGRAM ============ */
+  .flow {
+    margin: 48px 0 20px;
+    padding: 28px 32px;
+    border: 1px solid var(--ink);
+    background: var(--paper);
+    position: relative;
+  }
+
+  .flow::before {
+    content: 'FIG. 01';
+    position: absolute;
+    top: -10px; left: 20px;
+    background: var(--bg);
+    padding: 0 10px;
+    font-size: 10px;
+    letter-spacing: 0.2em;
+    color: var(--muted);
+  }
+
+  .flow-title {
+    font-family: 'Fraunces', serif;
+    font-size: 20px;
+    font-style: italic;
+    font-weight: 600;
+    margin-bottom: 20px;
+    text-align: center;
+  }
+
+  .flow-row {
+    display: grid;
+    grid-template-columns: repeat(6, 1fr);
+    gap: 8px;
+    align-items: stretch;
+  }
+
+  .flow-node {
+    border: 1px solid var(--ink);
+    padding: 10px 8px;
+    text-align: center;
+    font-size: 10px;
+    background: var(--bg-deep);
+    position: relative;
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+    min-height: 80px;
+  }
+
+  .flow-node .n { 
+    font-family: 'Fraunces', serif; 
+    font-weight: 900; 
+    font-size: 20px; 
+    color: var(--phosphor);
+    font-style: italic;
+  }
+
+  .flow-node .label { 
+    font-size: 9px; 
+    letter-spacing: 0.1em; 
+    text-transform: uppercase;
+    margin-top: 4px;
+  }
+
+  .flow-node .pts { 
+    font-size: 9px; 
+    color: var(--muted); 
+    margin-top: 2px;
+  }
+
+  .flow-node.cumul {
+    background: var(--ink);
+    color: var(--paper);
+    border-color: var(--ink);
+  }
+
+  .flow-node.cumul .n { color: var(--phosphor-bright); }
+  .flow-node.cumul .label { color: #b8b0a0; }
+
+  /* ============ FOOTER ============ */
+  .footer {
+    border-top: 3px double var(--ink);
+    padding: 20px 40px;
+    display: flex;
+    justify-content: space-between;
+    font-size: 10px;
+    color: var(--muted);
+    letter-spacing: 0.1em;
+    text-transform: uppercase;
+    background: var(--paper);
+  }
+
+  .footer .key-fp {
+    font-family: 'JetBrains Mono', monospace;
+    color: var(--ink-soft);
+    letter-spacing: 0.05em;
+  }
+
+  /* ============ RESPONSIVE ============ */
+  @media (max-width: 900px) {
+    .panels { grid-template-columns: 1fr; }
+    .intro { grid-template-columns: 1fr; }
+    .masthead { grid-template-columns: 1fr; gap: 16px; }
+    .masthead-meta, .masthead-center { text-align: left; border: none; padding: 0; }
+    .logo-block h1 { font-size: 36px; }
+    .flow-row { grid-template-columns: repeat(3, 1fr); }
+  }
+</style>
+</head>
+<body>
+
+<header class="masthead">
+  <div class="logo-block">
+    <div class="classification">Storyboard · Draft v0.1 · Internal</div>
+    <h1>PGPractice<span class="tld">.org</span></h1>
+    <div class="tagline">— Learn PGP by doing. Earn points by proving it.</div>
+  </div>
+  <div class="masthead-center">
+    <div class="doc-sub">Project Specification</div>
+    <div class="doc-title">"Six Proofs of Trust"</div>
+    <div class="doc-sub">A Gamified Curriculum in Applied Cryptography</div>
+  </div>
+  <div class="masthead-meta">
+    <div class="row"><span class="label">Author</span><span>N3PAY</span></div>
+    <div class="row"><span class="label">Date</span><span>2026.04.21</span></div>
+    <div class="row"><span class="label">Cipher</span><span>OpenPGP / RFC 9580</span></div>
+    <div class="row"><span class="label">Status</span><span>For Review</span></div>
+  </div>
+</header>
+
+<section class="intro">
+  <div class="intro-text">
+    <h2>A storyboard for learning <em>public-key cryptography</em> — one verifiable challenge at a time.</h2>
+    <p>PGPractice.org is a browser-based obstacle course for PGP/GnuPG. Users progress through six hands-on challenges, each one testing a distinct real-world skill: key management, decryption, encryption, signing, verification, and multi-recipient encryption.</p>
+    <p>Every challenge is machine-verifiable — the site cryptographically proves the user performed the operation correctly. No multiple choice. No hand-waving. Just keys, ciphertext, and math.</p>
+  </div>
+  <aside class="legend">
+    <div class="legend-title">Operation Legend</div>
+    <div class="legend-grid">
+      <div class="legend-item"><span class="legend-chip chip-key">K</span>Key Handling</div>
+      <div class="legend-item"><span class="legend-chip chip-lock">E</span>Encrypt / Decrypt</div>
+      <div class="legend-item"><span class="legend-chip chip-sign">S</span>Sign / Verify</div>
+      <div class="legend-item"><span class="legend-chip chip-up">U</span>Upload / Submit</div>
+    </div>
+    <div class="legend-title" style="margin-top: 18px;">Scoring</div>
+    <div style="font-size: 11px; color: var(--ink-soft); line-height: 1.6;">
+      Points accumulate per completed challenge. Partial credit for failed submissions with valid diagnostic output. Bonus points for completion without hints.
+    </div>
+  </aside>
+</section>
+
+<main class="storyboard">
+  <div class="panels">
+
+    <!-- ============ PANEL 01 ============ -->
+    <article class="panel">
+      <div class="stamp">ENTRY</div>
+      <header class="panel-header">
+        <div class="panel-number">01</div>
+        <div class="panel-title-block">
+          <div class="step">Challenge I · Key Handling</div>
+          <h3>Upload your public key</h3>
+        </div>
+        <div class="panel-points">
+          <div class="pts">10</div>
+          <div class="pts-label">pts</div>
+        </div>
+      </header>
+      <div class="mock-screen" data-url="pgpractice.org/ch/01">
+        <div class="window">
+          <span class="window-dot"></span><span class="window-dot"></span><span class="window-dot"></span>
+          <span class="window-title">~/challenge-01 — upload key</span>
+        </div>
+        <div class="window-body">
+          <div class="comment"># Drop your ASCII-armored public key below</div>
+          <div class="dropzone">
+            ⬆  mykey.asc  —  or paste here
+          </div>
+          <div class="output">→ parsed: RSA 4096 / created 2024-07</div>
+          <div class="output">→ uid: alice &lt;alice@example.org&gt;</div>
+          <div class="output">→ fingerprint: 9F4A 2B7C ... E801</div>
+          <span class="btn-mock">Accept & Continue</span>
+        </div>
+      </div>
+      <div class="notes">
+        <div class="note-block">
+          <h4>User Actions</h4>
+          <ul>
+            <li>Drag-drop or paste armored public key</li>
+            <li>Review parsed fingerprint & UID</li>
+            <li>Confirm ownership</li>
+          </ul>
+        </div>
+        <div class="note-block">
+          <h4>Server Validates</h4>
+          <ul class="criteria-list">
+            <li>Well-formed OpenPGP packet</li>
+            <li>Valid self-signature on UID</li>
+            <li>Not revoked / not expired</li>
+          </ul>
+        </div>
+        <div class="note-block full">
+          <h4>Teaching Moment</h4>
+          <ul>
+            <li>Show the fingerprint prominently. Explain why <em>this</em> string — not the email — identifies the key.</li>
+            <li>Display the key's algorithm, size, and creation date. Flag weak keys (&lt;2048-bit RSA) as a learning opportunity.</li>
+          </ul>
+        </div>
+      </div>
+    </article>
+
+    <!-- ============ PANEL 02 ============ -->
+    <article class="panel">
+      <header class="panel-header">
+        <div class="panel-number">02</div>
+        <div class="panel-title-block">
+          <div class="step">Challenge II · Decrypt</div>
+          <h3>Unseal the welcome letter</h3>
+        </div>
+        <div class="panel-points">
+          <div class="pts">15</div>
+          <div class="pts-label">pts</div>
+        </div>
+      </header>
+      <div class="mock-screen" data-url="pgpractice.org/ch/02">
+        <div class="window">
+          <span class="window-dot"></span><span class="window-dot"></span><span class="window-dot"></span>
+          <span class="window-title">welcome.asc — encrypted for you</span>
+        </div>
+        <div class="window-body">
+          <div class="output">-----BEGIN PGP MESSAGE-----</div>
+          <div class="output" style="opacity: 0.6;">hQIMA7xK9fLp4... (redacted)</div>
+          <div class="output" style="opacity: 0.6;">=A3b4</div>
+          <div class="output">-----END PGP MESSAGE-----</div>
+          <div class="comment" style="margin-top: 8px;"># Decrypt locally. Paste plaintext below.</div>
+          <div class="dropzone">
+            ⌨  paste decrypted message
+          </div>
+          <span class="btn-mock">Submit answer</span>
+          <span class="btn-mock alt">Show hint (−2 pts)</span>
+        </div>
+      </div>
+      <div class="notes">
+        <div class="note-block">
+          <h4>User Actions</h4>
+          <ul>
+            <li>Copy ciphertext / download .asc</li>
+            <li><span style="font-family:monospace;">gpg --decrypt welcome.asc</span></li>
+            <li>Paste resulting plaintext</li>
+          </ul>
+        </div>
+        <div class="note-block">
+          <h4>Server Validates</h4>
+          <ul class="criteria-list">
+            <li>Plaintext matches expected phrase</li>
+            <li>Phrase contains per-user nonce (unique)</li>
+            <li>Cannot be guessed or googled</li>
+          </ul>
+        </div>
+        <div class="note-block full">
+          <h4>Teaching Moment</h4>
+          <ul>
+            <li>The message was encrypted using the key uploaded in Challenge 01 — private key never leaves the user's machine.</li>
+            <li>Per-user nonce inside plaintext proves decryption actually happened server-side.</li>
+          </ul>
+        </div>
+      </div>
+    </article>
+
+    <!-- ============ PANEL 03 ============ -->
+    <article class="panel">
+      <header class="panel-header">
+        <div class="panel-number">03</div>
+        <div class="panel-title-block">
+          <div class="step">Challenge III · Encrypt</div>
+          <h3>Write us a secret</h3>
+        </div>
+        <div class="panel-points">
+          <div class="pts">20</div>
+          <div class="pts-label">pts</div>
+        </div>
+      </header>
+      <div class="mock-screen" data-url="pgpractice.org/ch/03">
+        <div class="window">
+          <span class="window-dot"></span><span class="window-dot"></span><span class="window-dot"></span>
+          <span class="window-title">pgpractice-pub.asc</span>
+        </div>
+        <div class="window-body">
+          <div class="comment"># Step A — download our public key</div>
+          <span class="btn-mock">⬇ pgpractice-pub.asc</span>
+          <div class="output" style="margin-top: 6px;">fp: 7E22 F0D1 ... 44CA</div>
+          <div class="comment" style="margin-top: 10px;"># Step B — encrypt a message TO us</div>
+          <div class="dropzone">
+            ⬆ upload your .asc ciphertext
+          </div>
+          <div class="output">hint: include your challenge-token</div>
+          <span class="btn-mock">Submit ciphertext</span>
+        </div>
+      </div>
+      <div class="notes">
+        <div class="note-block">
+          <h4>User Actions</h4>
+          <ul>
+            <li>Download pgpractice-pub.asc</li>
+            <li>Import into local keyring</li>
+            <li>Encrypt payload w/ challenge token</li>
+            <li>Upload resulting ciphertext</li>
+          </ul>
+        </div>
+        <div class="note-block">
+          <h4>Server Validates</h4>
+          <ul class="criteria-list">
+            <li>Encrypted to correct recipient key</li>
+            <li>Decrypts cleanly server-side</li>
+            <li>Contains user's challenge token</li>
+          </ul>
+        </div>
+        <div class="note-block full">
+          <h4>Teaching Moment</h4>
+          <ul>
+            <li>First time the user uses <em>someone else's</em> public key — introduce keyring, <span style="font-family:monospace;">--import</span>, and recipient selection.</li>
+            <li>Explain why asymmetric encryption without authentication is fine here (no signature required yet).</li>
+          </ul>
+        </div>
+      </div>
+    </article>
+
+    <!-- ============ PANEL 04 ============ -->
+    <article class="panel">
+      <header class="panel-header">
+        <div class="panel-number">04</div>
+        <div class="panel-title-block">
+          <div class="step">Challenge IV · Sign</div>
+          <h3>Sign what's already encrypted</h3>
+        </div>
+        <div class="panel-points">
+          <div class="pts">25</div>
+          <div class="pts-label">pts</div>
+        </div>
+      </header>
+      <div class="mock-screen" data-url="pgpractice.org/ch/04">
+        <div class="window">
+          <span class="window-dot"></span><span class="window-dot"></span><span class="window-dot"></span>
+          <span class="window-title">manifesto.asc — already encrypted for us</span>
+        </div>
+        <div class="window-body">
+          <div class="comment"># The file is opaque to you. Sign it anyway.</div>
+          <span class="btn-mock">⬇ manifesto.asc</span>
+          <div class="output" style="margin-top: 8px; opacity: 0.7;">-----BEGIN PGP MESSAGE-----</div>
+          <div class="output" style="opacity: 0.5;">hQIMA... (cannot decrypt — not for you)</div>
+          <div class="comment" style="margin-top: 10px;"># Attach a detached signature:</div>
+          <div class="output">gpg --detach-sign manifesto.asc</div>
+          <div class="dropzone">
+            ⬆ manifesto.asc.sig
+          </div>
+          <span class="btn-mock">Submit signature</span>
+        </div>
+      </div>
+      <div class="notes">
+        <div class="note-block">
+          <h4>User Actions</h4>
+          <ul>
+            <li>Download encrypted blob</li>
+            <li>Produce detached signature (<span style="font-family:monospace;">.sig</span>)</li>
+            <li>Upload signature only — not the file</li>
+          </ul>
+        </div>
+        <div class="note-block">
+          <h4>Server Validates</h4>
+          <ul class="criteria-list">
+            <li>Signature verifies against the blob</li>
+            <li>Made by key from Challenge 01</li>
+            <li>Signed within session timeframe</li>
+          </ul>
+        </div>
+        <div class="note-block full">
+          <h4>Teaching Moment</h4>
+          <ul>
+            <li>Signing ≠ encrypting. You can attest to a file you cannot read — a courier delivering a sealed envelope with your wax seal on the outside.</li>
+            <li>Detached signatures vs. cleartext signatures vs. signed-and-encrypted — this introduces the distinction cleanly.</li>
+          </ul>
+        </div>
+      </div>
+    </article>
+
+    <!-- ============ PANEL 05 ============ -->
+    <article class="panel">
+      <div class="stamp" style="background: #fff2e0; color: var(--gold); border-color: var(--gold);">HARD</div>
+      <header class="panel-header">
+        <div class="panel-number">05</div>
+        <div class="panel-title-block">
+          <div class="step">Challenge V · Multi-recipient + Sign</div>
+          <h3>Seal for two. Signed by one.</h3>
+        </div>
+        <div class="panel-points">
+          <div class="pts">35</div>
+          <div class="pts-label">pts</div>
+        </div>
+      </header>
+      <div class="mock-screen" data-url="pgpractice.org/ch/05">
+        <div class="window">
+          <span class="window-dot"></span><span class="window-dot"></span><span class="window-dot"></span>
+          <span class="window-title">dual-recipient mission</span>
+        </div>
+        <div class="window-body">
+          <div class="comment"># Recipients (both must decrypt):</div>
+          <div class="output">→ pgpractice-primary   (fp: 7E22...44CA)</div>
+          <div class="output">→ pgpractice-archive   (fp: B10F...9273)</div>
+          <div class="comment" style="margin-top: 10px;"># Requirement: sign with YOUR key.</div>
+          <div class="output">gpg -se -r primary -r archive \</div>
+          <div class="output">    --armor message.txt</div>
+          <div class="dropzone" style="margin-top: 8px;">
+            ⬆ message.txt.asc
+          </div>
+          <span class="btn-mock">Submit signed ciphertext</span>
+        </div>
+      </div>
+      <div class="notes">
+        <div class="note-block">
+          <h4>User Actions</h4>
+          <ul>
+            <li>Import both recipient keys</li>
+            <li>Encrypt + sign in one pass</li>
+            <li>Include challenge token in body</li>
+            <li>Upload the .asc</li>
+          </ul>
+        </div>
+        <div class="note-block">
+          <h4>Server Validates</h4>
+          <ul class="criteria-list">
+            <li>Two PKESK packets (one per recipient)</li>
+            <li>Both private keys can decrypt</li>
+            <li>Embedded signature verifies</li>
+            <li>Signature key matches Challenge 01</li>
+          </ul>
+        </div>
+        <div class="note-block full">
+          <h4>Teaching Moment</h4>
+          <ul>
+            <li>Multi-recipient encryption is how mailing lists, backup-keys, and "escrow" patterns actually work — one symmetric session key, wrapped N times.</li>
+            <li>Sign-then-encrypt vs. encrypt-then-sign: OpenPGP does sign-then-encrypt; explain the nuance.</li>
+          </ul>
+        </div>
+      </div>
+    </article>
+
+    <!-- ============ PANEL 06 ============ -->
+    <article class="panel">
+      <div class="stamp" style="background: #e8f0d8; color: var(--phosphor); border-color: var(--phosphor);">FINAL</div>
+      <header class="panel-header">
+        <div class="panel-number">06</div>
+        <div class="panel-title-block">
+          <div class="step">Challenge VI · Verify</div>
+          <h3>Trust, but verify</h3>
+        </div>
+        <div class="panel-points">
+          <div class="pts">25</div>
+          <div class="pts-label">pts</div>
+        </div>
+      </header>
+      <div class="mock-screen" data-url="pgpractice.org/ch/06">
+        <div class="window">
+          <span class="window-dot"></span><span class="window-dot"></span><span class="window-dot"></span>
+          <span class="window-title">release-notes.txt (cleartext + .sig)</span>
+        </div>
+        <div class="window-body">
+          <div class="comment"># Two files. Plaintext. One signed.</div>
+          <span class="btn-mock">⬇ release-notes.txt</span>
+          <span class="btn-mock alt">⬇ release-notes.txt.sig</span>
+          <div class="output" style="margin-top: 10px;">gpg --verify release-notes.txt.sig \</div>
+          <div class="output">           release-notes.txt</div>
+          <div class="comment" style="margin-top: 10px;"># Report back:</div>
+          <div class="output">◯ Signing key fingerprint: ____________</div>
+          <div class="output">◯ Signature made on (date): ____________</div>
+          <div class="output">◯ Verification: □ valid  □ bad</div>
+          <span class="btn-mock">Submit findings</span>
+        </div>
+      </div>
+      <div class="notes">
+        <div class="note-block">
+          <h4>User Actions</h4>
+          <ul>
+            <li>Download both files</li>
+            <li>Run verification locally</li>
+            <li>Report fingerprint + timestamp</li>
+            <li>Identify if signature is valid</li>
+          </ul>
+        </div>
+        <div class="note-block">
+          <h4>Server Validates</h4>
+          <ul class="criteria-list">
+            <li>Correct fingerprint submitted</li>
+            <li>Correct signature timestamp</li>
+            <li>Correct valid/invalid verdict</li>
+          </ul>
+        </div>
+        <div class="note-block full">
+          <h4>Teaching Moment</h4>
+          <ul class="failure-list">
+            <li>Present <em>one</em> variant where the signature is intentionally broken (bit flip in the document). User must catch it.</li>
+          </ul>
+          <ul>
+            <li>Verification is the skill most users skip — close the course by making it the capstone.</li>
+          </ul>
+        </div>
+      </div>
+    </article>
+
+  </div>
+
+  <!-- ============ FLOW DIAGRAM ============ -->
+  <section class="flow">
+    <div class="flow-title">Point progression — cumulative score across the six challenges</div>
+    <div class="flow-row">
+      <div class="flow-node">
+        <div class="n">01</div>
+        <div class="label">Upload Key</div>
+        <div class="pts">+10</div>
+      </div>
+      <div class="flow-node">
+        <div class="n">02</div>
+        <div class="label">Decrypt</div>
+        <div class="pts">+15</div>
+      </div>
+      <div class="flow-node">
+        <div class="n">03</div>
+        <div class="label">Encrypt</div>
+        <div class="pts">+20</div>
+      </div>
+      <div class="flow-node">
+        <div class="n">04</div>
+        <div class="label">Sign Opaque</div>
+        <div class="pts">+25</div>
+      </div>
+      <div class="flow-node">
+        <div class="n">05</div>
+        <div class="label">Dual + Sign</div>
+        <div class="pts">+35</div>
+      </div>
+      <div class="flow-node cumul">
+        <div class="n">06</div>
+        <div class="label">Verify</div>
+        <div class="pts">+25 = 130</div>
+      </div>
+    </div>
+    <div style="margin-top: 18px; padding-top: 16px; border-top: 1px dashed var(--rule); font-size: 11px; color: var(--ink-soft); display: grid; grid-template-columns: 1fr 1fr 1fr; gap: 20px;">
+      <div><strong style="font-family: 'Fraunces', serif; font-style: italic;">Perfect run:</strong> 130 pts · no hints · no failed submissions</div>
+      <div><strong style="font-family: 'Fraunces', serif; font-style: italic;">Hint penalty:</strong> −2 to −5 pts per hint, scaled to challenge</div>
+      <div><strong style="font-family: 'Fraunces', serif; font-style: italic;">Leaderboard:</strong> ranked by total + elapsed time tiebreaker</div>
+    </div>
+  </section>
+</main>
+
+<footer class="footer">
+  <div>PGPractice.org · Storyboard v0.1 · Draft</div>
+  <div class="key-fp">fp 9F4A·2B7C·E801·DD42·1A0B·6744·F39E·5A30·C8B2·E801</div>
+  <div>N3PAY · Omaha NE · 2026</div>
+</footer>
+
+</body>
+</html>
